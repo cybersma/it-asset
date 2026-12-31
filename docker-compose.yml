@@ -1,0 +1,28 @@
+services:
+  it-asset:
+    image: ${IT_ASSET_IMAGE:-ghcr.io/cybersma/it-asset:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cybersma-it-asset
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      AUTH_MODE: ${AUTH_MODE:-local}
+      STORAGE_MODE: sqlite
+      SQLITE_DB_PATH: /app/data/it-asset.sqlite
+      PORT: "3000"
+      PORTABLE_INITIAL_ADMIN_USERNAME: ${PORTABLE_INITIAL_ADMIN_USERNAME:-admin}
+      PORTABLE_INITIAL_ADMIN_PASSWORD: ${PORTABLE_INITIAL_ADMIN_PASSWORD:-ChangeMe123!}
+      CREDENTIALS_ENCRYPTION_KEY: ${CREDENTIALS_ENCRYPTION_KEY:-}
+      MAIL_CREDENTIALS_KEY: ${MAIL_CREDENTIALS_KEY:-}
+      EXTERNAL_API_KEY: ${EXTERNAL_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

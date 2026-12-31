@@ -3,6 +3,7 @@ import { FileText, Printer, X } from "lucide-react";
 import { Credential, Laptop, DesktopPC } from "../../../types";
 import { getVietnamDateKey } from "../../../lib/date-utils";
 import { useLanguage } from "../../../providers/LanguageProvider";
+import { useSystemSettings } from "../../../providers/SystemSettingsProvider";
 import { PcHandoverDocModal } from "./PcHandoverDocModal";
 
 interface HandoverDocModalProps {
@@ -132,6 +133,7 @@ const LaptopHandoverDoc: React.FC<{
   canViewWifiCredentials: boolean;
 }> = ({ asset, onClose, deliveredBy, wifiCredentials, canViewWifiCredentials }) => {
   const { t } = useLanguage();
+  const { handoverCompanyName, handoverCompanyAddress } = useSystemSettings();
   const date = formatTemplateDate(asset.hoDate || getVietnamDateKey());
   const getWifiCredential = (title: string) =>
     wifiCredentials.find(
@@ -378,10 +380,17 @@ const LaptopHandoverDoc: React.FC<{
           <div className="handover-doc-body space-y-4 overflow-y-auto p-4">
             <div className="handover-doc-page">
               <header>
-                <p className="handover-doc-company">COMPANY IT DEPARTMENT</p>
-                <p className="handover-doc-address">
-                  Update your company name &amp; address in Settings
-                </p>
+                <p className="handover-doc-company">{handoverCompanyName}</p>
+                {handoverCompanyAddress && (
+                  <p className="handover-doc-address">
+                    {handoverCompanyAddress.split(/\r?\n/).map((line, index, arr) => (
+                      <React.Fragment key={index}>
+                        {line}
+                        {index < arr.length - 1 && <br />}
+                      </React.Fragment>
+                    ))}
+                  </p>
+                )}
                 <h1 className="handover-doc-title">
                   IT EQUIPMENT DELIVERY NOTE
                 </h1>

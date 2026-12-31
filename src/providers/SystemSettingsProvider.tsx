@@ -13,6 +13,8 @@ export type SystemSettingsContextValue = {
   purchasedOwnershipEnabled: boolean;
   rentedOwnershipEnabled: boolean;
   assetRestoreEnabled: boolean;
+  handoverCompanyName: string;
+  handoverCompanyAddress: string;
 };
 
 const DEFAULT_CONTEXT: SystemSettingsContextValue = {
@@ -26,7 +28,9 @@ const DEFAULT_CONTEXT: SystemSettingsContextValue = {
   setDefaultFilterCompanyId: (_companyId: string) => {},
   purchasedOwnershipEnabled: true,
   rentedOwnershipEnabled: true,
-  assetRestoreEnabled: true
+  assetRestoreEnabled: true,
+  handoverCompanyName: 'COMPANY IT DEPARTMENT',
+  handoverCompanyAddress: ''
 };
 
 const SystemSettingsContext = createContext<SystemSettingsContextValue>(DEFAULT_CONTEXT);
@@ -70,7 +74,11 @@ export const SystemSettingsProvider: React.FC<{ settings: SystemSetting[]; compa
         || '',
       purchasedOwnershipEnabled: settingValue(settings, 'asset_ownership_purchased_enabled', 'true') !== 'false',
       rentedOwnershipEnabled: settingValue(settings, 'asset_ownership_rented_enabled', 'true') !== 'false',
-      assetRestoreEnabled: settingValue(settings, 'asset_restore_enabled', 'true') !== 'false'
+      assetRestoreEnabled: settingValue(settings, 'asset_restore_enabled', 'true') !== 'false',
+      handoverCompanyName: settingValue(settings, 'handover_company_name', '').trim()
+        || settingValue(settings, 'company_name', '').trim()
+        || DEFAULT_CONTEXT.handoverCompanyName,
+      handoverCompanyAddress: settingValue(settings, 'handover_company_address', '').trim()
     }}>
       {children}
     </SystemSettingsContext.Provider>

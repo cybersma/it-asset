@@ -7,6 +7,7 @@ import {
   Plus,
   Search,
   Save,
+  FileText,
   Trash2,
   Edit2,
   X,
@@ -262,7 +263,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     'organization_default_company_id',
     'asset_ownership_purchased_enabled',
     'asset_ownership_rented_enabled',
-    'asset_laptop_brands'
+    'asset_laptop_brands',
+    'handover_company_name',
+    'handover_company_address'
   ]);
   const groupedSettings: Record<string, SystemSetting[]> = settings.filter(s => !managedDisplaySettings.has(s.settingKey) && s.category !== 'NOTIFICATION' && s.category !== 'BACKUP' && s.category !== 'AI_AGENT' && s.category !== 'N8N' && s.category !== 'EXTERNAL_API').reduce((acc: Record<string, SystemSetting[]>, s: SystemSetting) => {
     (acc[s.category] = acc[s.category] || []).push(s);
@@ -430,7 +433,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         'organization_branch_selector_enabled',
         'asset_purchase_enabled',
         'asset_rental_enabled',
-        'organization_default_company_id'
+        'organization_default_company_id',
+        'handover_company_name',
+        'handover_company_address'
       ]) {
         if (draft[key] !== undefined) {
           payloadMap.set(key, draft[key]);
@@ -854,6 +859,43 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     </div>
                   ))}
                   {aiTokens.length === 0 && <div className="text-xs text-slate-400">{t('settings.integrations.noTokens')}</div>}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+              <FileText className="w-4 h-4 text-slate-500" />
+              <div>
+                <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wide">{t('settings.handover.title')}</h3>
+                <p className="text-[11px] text-slate-400">{t('settings.handover.desc')}</p>
+              </div>
+            </div>
+            <div className="p-4 space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+                <div className="md:col-span-1 text-xs font-bold text-slate-800">{t('settings.handover.companyName')}</div>
+                <div className="md:col-span-2">
+                  <input
+                    type="text"
+                    disabled={!canManage}
+                    value={draft.handover_company_name ?? ''}
+                    onChange={e => setDraft(d => ({ ...d, handover_company_name: e.target.value }))}
+                    placeholder={t('settings.handover.companyNamePlaceholder')}
+                    className="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold disabled:bg-slate-50 disabled:text-slate-400"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
+                <div className="md:col-span-1 text-xs font-bold text-slate-800 pt-2">{t('settings.handover.companyAddress')}</div>
+                <div className="md:col-span-2">
+                  <textarea
+                    rows={2}
+                    disabled={!canManage}
+                    value={draft.handover_company_address ?? ''}
+                    onChange={e => setDraft(d => ({ ...d, handover_company_address: e.target.value }))}
+                    placeholder={t('settings.handover.companyAddressPlaceholder')}
+                    className="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold disabled:bg-slate-50 disabled:text-slate-400"
+                  />
                 </div>
               </div>
             </div>

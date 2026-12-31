@@ -4,6 +4,8 @@ import Database from 'better-sqlite3';
 import { createPortableApp } from './portable-app.ts';
 import { D1SqlDatabase } from './d1-database.ts';
 import { LocalSqliteDatabase } from './sqlite-database.ts';
+import { applyLocalSqliteMigrations } from './local-sqlite-migrations.ts';
+import path from 'node:path';
 
 function createSchema(database) {
   database.exec(`
@@ -73,4 +75,26 @@ test('portable health route uses the D1 adapter', async () => {
   assert.equal(response.status, 200);
   assert.equal((await response.json()).status, 'ok');
   assert.equal(statements[0].sql, "SELECT value FROM app_meta WHERE key = 'schema_version'");
+});
+
+test('applyLocalSqliteMigrations applies all migrations cleanly and is idempotent', async () => {
+  const sqlite = new Database(':memory:');
+  const migrationsDir = path.resolve(process.cwd(), 'migrations');
+
+  try {
+    const first = applyLocalSqliteMigrations(sqlite, migrationsDir);
+    assert.ok(first.applied.length >= 20);
+    assert.equal(first.skipped, 0);
+
+    const second = applyLocalSqliteMigrations(sqlite, migrationsDir);
+    assert.equal(second.applied.length, 0);
+    assert.equal(second.skipped, first.applied.length);
+
+    const app = createPortableApp(() => new LocalSqliteDatabase(sqlite), { AUTH_MODE: 'local', STORAGE_MODE: 'sqlite' });
+    const modeRes = await app.request('/api/auth/mode');
+    assert.equal(modeRes.status, 200);
+    assert.deepEqual(await modeRes.json(), { mode: 'local' });
+  } finally {
+    sqlite.close();
+  }
 });

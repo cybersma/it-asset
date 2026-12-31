@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+dist
+data
+.wrangler
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
