@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-primary: #f6821f;
+  --brand-primary-hover: #d96812;
+  --brand-ink: #202124;
+  --brand-canvas: #f8fafd;
+  --brand-tint: #fff7ef;
+  --brand-tint-strong: #fff0e2;
+  --brand-accent-text: #b85b00;
+}
+
+body {
+  background-color: var(--brand-canvas);
+  color: var(--brand-ink);
+}
+
+@layer base {
+  html.dark {
+    color-scheme: dark;
+    --brand-canvas: #0f172a;
+    --brand-ink: #f1f5f9;
+    --brand-tint: rgba(246, 130, 31, 0.14);
+    --brand-tint-strong: rgba(246, 130, 31, 0.22);
+    --brand-accent-text: #ffb067;
+  }
+
+  @media screen {
+    html.dark body {
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+
+    html.dark input:not(.handover-doc-page *)::placeholder,
+    html.dark textarea:not(.handover-doc-page *)::placeholder {
+      color: #64748b;
+    }
+  }
+}
+
+@layer utilities {
+  @media screen {
+    /* Neutral surfaces */
+    :where(.dark) .bg-white:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: #1e293b;
+    }
+    :where(.dark) .bg-slate-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: #162032;
+    }
+    :where(.dark) .bg-slate-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: #253349;
+    }
+    :where(.dark) .hover\:bg-slate-50:not([class*="dark:hover:bg-"]):not(.handover-doc-page):not(.handover-doc-page *):hover {
+      background-color: rgba(51, 65, 85, 0.55);
+    }
+    :where(.dark) .hover\:bg-slate-100:not([class*="dark:hover:bg-"]):not(.handover-doc-page):not(.handover-doc-page *):hover {
+      background-color: #334155;
+    }
+
+    /* CyberSMA custom warm light surfaces & ink */
+    :where(.dark) .bg-\[\#F8FAFD\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .bg-\[\#F5F7FA\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: #0f172a;
+    }
+    :where(.dark) .bg-\[\#FFFBF7\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .bg-\[\#FFF7EF\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(246, 130, 31, 0.12);
+    }
+    :where(.dark) .bg-\[\#FFF4E8\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .bg-\[\#FFF2E2\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .bg-\[\#FFF0E2\]:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(246, 130, 31, 0.18);
+    }
+    :where(.dark) .from-white:not([class*="dark:from-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      --tw-gradient-from: #1e293b;
+    }
+    :where(.dark) .via-\[\#FFFBF7\]:not([class*="dark:via-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      --tw-gradient-via: rgba(30, 41, 59, 0.96);
+    }
+    :where(.dark) .to-\[\#FFF2E2\]:not([class*="dark:to-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .to-\[\#FFF7EF\]:not([class*="dark:to-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .to-\[\#FFEAD4\]:not([class*="dark:to-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      --tw-gradient-to: rgba(246, 130, 31, 0.14);
+    }
+    :where(.dark) .text-\[\#202124\]:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #f1f5f9;
+    }
+    :where(.dark) .text-\[\#B85B00\]:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #ffb067;
+    }
+    :where(.dark) .border-\[\#F3C08E\]:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-\[\#F3C08E\]\/80:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-\[\#F3C08E\]\/70:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(246, 130, 31, 0.35);
+    }
+
+    /* Soft semantic tints */
+    :where(.dark) .bg-blue-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(0, 114, 206, 0.16);
+    }
+    :where(.dark) .bg-blue-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(0, 114, 206, 0.24);
+    }
+    :where(.dark) .bg-emerald-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(16, 185, 129, 0.16);
+    }
+    :where(.dark) .bg-emerald-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(16, 185, 129, 0.22);
+    }
+    :where(.dark) .bg-amber-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(245, 158, 11, 0.16);
+    }
+    :where(.dark) .bg-amber-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(245, 158, 11, 0.22);
+    }
+    :where(.dark) .bg-rose-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(244, 63, 94, 0.16);
+    }
+    :where(.dark) .bg-rose-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(244, 63, 94, 0.22);
+    }
+    :where(.dark) .bg-orange-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(249, 115, 22, 0.16);
+    }
+    :where(.dark) .bg-orange-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(249, 115, 22, 0.22);
+    }
+    :where(.dark) .bg-violet-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(139, 92, 246, 0.16);
+    }
+    :where(.dark) .bg-violet-100:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(139, 92, 246, 0.22);
+    }
+    :where(.dark) .bg-indigo-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(99, 102, 241, 0.16);
+    }
+    :where(.dark) .bg-cyan-50:not([class*="dark:bg-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      background-color: rgba(6, 182, 212, 0.16);
+    }
+
+    /* Borders and dividers */
+    :where(.dark) .border-slate-100:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: #283548;
+    }
+    :where(.dark) .border-slate-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-slate-300:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: #334155;
+    }
+    :where(.dark) .divide-slate-100:not([class*="dark:divide-"]):not(.handover-doc-page):not(.handover-doc-page *) > :not(:last-child) {
+      border-color: #283548;
+    }
+    :where(.dark) .divide-slate-200:not([class*="dark:divide-"]):not(.handover-doc-page):not(.handover-doc-page *) > :not(:last-child) {
+      border-color: #334155;
+    }
+    :where(.dark) .border-blue-100:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-blue-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(61, 152, 238, 0.35);
+    }
+    :where(.dark) .border-emerald-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    :where(.dark) .border-amber-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-amber-300:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    :where(.dark) .border-rose-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+    :where(.dark) .border-orange-100:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-orange-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(246, 130, 31, 0.35);
+    }
+    :where(.dark) .border-indigo-100:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .border-indigo-200:not([class*="dark:border-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
+    /* Neutral text */
+    :where(.dark) .text-slate-900:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #f1f5f9;
+    }
+    :where(.dark) .text-slate-800:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #e2e8f0;
+    }
+    :where(.dark) .text-slate-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #cbd5e1;
+    }
+    :where(.dark) .text-slate-600:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .text-slate-500:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #94a3b8;
+    }
+
+    /* Semantic text on soft dark tints */
+    :where(.dark) .text-blue-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #7ebbf8;
+    }
+    :where(.dark) .text-blue-600:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #60a5fa;
+    }
+    :where(.dark) .text-emerald-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #34d399;
+    }
+    :where(.dark) .text-amber-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .text-amber-900:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #fbbf24;
+    }
+    :where(.dark) .text-rose-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *),
+    :where(.dark) .text-rose-800:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #fb7185;
+    }
+    :where(.dark) .text-orange-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #fb923c;
+    }
+    :where(.dark) .text-violet-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #c4b5fd;
+    }
+    :where(.dark) .text-indigo-700:not([class*="dark:text-"]):not(.handover-doc-page):not(.handover-doc-page *) {
+      color: #a5b4fc;
+    }
+  }
+}
+
+.table-page {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.table-page-compact {
+  gap: 0.75rem;
+}
+
+.table-page-panel:has(tbody > tr:nth-child(n + 11)) {
+  margin-top: auto;
+}
+
+/* ============================================================
+   AUTO-HIDING SCROLLBAR
+   Thanh cuộn ẩn khi không cuộn, chỉ hiện khi đang cuộn hoặc hover.
+   Thêm class "scrollbar-auto-hide" và bật/tắt "is-scrolling" bằng JS.
+   ============================================================ */
+.scrollbar-auto-hide {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+}
+.scrollbar-auto-hide.is-scrolling,
+.scrollbar-auto-hide:hover {
+  scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+.scrollbar-auto-hide::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-auto-hide::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-auto-hide::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background 0.3s ease;
+}
+.scrollbar-auto-hide.is-scrolling::-webkit-scrollbar-thumb,
+.scrollbar-auto-hide:hover::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+}
+.scrollbar-auto-hide::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+/* Biến thể màu sáng cho sidebar tối (thanh cuộn sáng hơn) */
+.scrollbar-dark::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.scrollbar-dark.is-scrolling::-webkit-scrollbar-thumb,
+.scrollbar-dark:hover::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+}
+.scrollbar-dark.is-scrolling,
+.scrollbar-dark:hover {
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}

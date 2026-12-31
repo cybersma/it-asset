@@ -1,0 +1,1 @@
+export { TicketArchiveView } from '../features/tickets/components/TicketArchiveView';

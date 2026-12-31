@@ -1,0 +1,6 @@
+{
+  "name": "IT Asset & SysAdmin Management",
+  "description": "Hệ thống quản lý thiết bị CNTT (Laptop, PC, Màn hình, User) cho IT System Administrator với cơ sở dữ liệu PostgreSQL, import/export Excel, REST API và MCP Server cho AI Agent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

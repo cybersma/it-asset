@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+.wrangler/
+.dev.vars
+data/*.sqlite*
+.DS_Store
+*.log
+.env*
+!.env*.example
+backups/
+docker-compose.override.yml
