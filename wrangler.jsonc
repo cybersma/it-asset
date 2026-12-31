@@ -31,7 +31,7 @@
     {
       "binding": "DB",
       "database_name": "it-asset",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "0de542f8-e1f6-43c9-86f6-d134f1444ec9",
       "migrations_dir": "migrations"
     }
   ]
