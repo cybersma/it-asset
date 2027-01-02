@@ -94,42 +94,44 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <aside
         id="app-sidebar"
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-60 bg-white border-r border-slate-200/90 dark:bg-[#1E293B] dark:border-slate-700/70 flex flex-col shrink-0 transition-transform duration-200 ease-in-out ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 dark:bg-[#1E293B] dark:border-slate-700/70 flex flex-col shrink-0 transition-transform duration-200 ease-in-out ${
           isMobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         {/* Brand Header */}
-        <div className="px-3 py-4 flex items-center gap-2 border-b border-slate-200/80 dark:border-slate-700/60">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('dashboard');
-              onCloseMobile?.();
-            }}
-            aria-label={`IT SysAdmin - ${t('nav.overview')}`}
-            title={t('nav.backToOverview')}
-            className="flex items-center gap-2 min-w-0 flex-1 rounded-md text-left hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6821F]"
-          >
-            <div className="w-8 h-8 bg-[#F6821F] rounded-lg flex items-center justify-center text-white shadow-sm shadow-orange-500/20 shrink-0">
-              <Server className="w-4 h-4" />
-            </div>
-            <span className="min-w-0">
-              <span className="text-[#202124] dark:text-white font-bold text-sm tracking-tight block leading-none whitespace-nowrap">IT SysAdmin</span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate block mt-0.5">{t('brand.subtitle')}</span>
-            </span>
-          </button>
-          <div className="flex items-center gap-1 shrink-0">
+        <div className="px-3.5 py-3.5 flex flex-col gap-2.5 border-b border-slate-200/80 dark:border-slate-700/60">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('dashboard');
+                onCloseMobile?.();
+              }}
+              aria-label={`IT SysAdmin - ${t('nav.overview')}`}
+              title={t('nav.backToOverview')}
+              className="flex items-center gap-2.5 min-w-0 flex-1 rounded-md text-left hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6821F]"
+            >
+              <div className="w-8 h-8 bg-[#F6821F] rounded-lg flex items-center justify-center text-white shadow-sm shadow-orange-500/20 shrink-0">
+                <Server className="w-4 h-4" />
+              </div>
+              <span className="min-w-0">
+                <span className="text-[#202124] dark:text-white font-bold text-sm tracking-tight block leading-tight whitespace-nowrap">IT SysAdmin</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block mt-0.5 leading-tight truncate">{t('brand.subtitle')}</span>
+              </span>
+            </button>
+            {onCloseMobile && (
+              <button
+                onClick={onCloseMobile}
+                className="lg:hidden text-slate-500 hover:text-[#202124] dark:hover:text-white p-1 shrink-0"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+          <div className="flex items-center justify-end gap-1.5">
             <ThemeSwitcher compact />
             <LanguageSwitcher variant="light" compact />
           </div>
-          {onCloseMobile && (
-            <button
-              onClick={onCloseMobile}
-              className="lg:hidden text-slate-500 hover:text-[#202124] dark:hover:text-white p-1 shrink-0"
-            >
-              ✕
-            </button>
-          )}
         </div>
 
         {/* Navigation List */}
